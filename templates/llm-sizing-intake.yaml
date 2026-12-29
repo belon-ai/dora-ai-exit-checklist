@@ -1,0 +1,47 @@
+# On-Premise LLM Hardware Sizing Intake (9 Inputs)
+# Source & worked example: https://belon.ai/en/blog/on-premise-llm-sizing-checklist/
+
+1_task_profile:
+  workloads:
+    - "<chat | rag_knowledge_search | document_extraction | coding_assistant | agents | batch>"
+  interactive_vs_batch_split: "<e.g. 80% interactive, 20% overnight batch>"
+
+2_users_and_concurrency:
+  total_users: 0
+  peak_concurrent_requests: "<number or unknown>"
+  peak_hours: "<e.g. Mon-Fri 09:00-11:00 CET>"
+
+3_data_and_classification:
+  formats: "<text | scanned PDFs | office docs | audio>"
+  languages: ["en", "de"]
+  corpus_size_gb: 0
+  classification: "<internal | confidential | restricted | regulated_personal_data>"
+
+4_current_models_and_volume:
+  current_cloud_models: ["<e.g. GPT-4.1 / Claude Sonnet / none>"]
+  monthly_input_tokens_millions: "<number or unknown>"
+  monthly_output_tokens_millions: "<number or unknown>"
+
+5_latency_and_context:
+  target_ttft_seconds: "<e.g. <= 1.5s for chat, <= 10s for summarisation>"
+  typical_prompt_tokens: "<e.g. 8000>"
+  p95_prompt_tokens: "<e.g. 32000 for full contracts>"
+
+6_existing_datacentre_constraints:
+  location: "<e.g. Frankfurt colocation / on-site DC>"
+  available_rack_units: "<e.g. 8U>"
+  power_budget_kw_per_rack: "<e.g. 10 kW>"
+  cooling_type: "<air | direct_liquid>"
+
+7_network_and_isolation:
+  mode: "<air_gapped | hybrid_proxy>"
+  weight_and_driver_update_policy: "<staging host / approved mirror>"
+
+8_security_and_compliance_owners:
+  ciso_involved: true
+  dpo_dpia_required: true # GDPR Art. 35(1)
+  dora_register_applicable: false # DORA Art. 28(3)
+
+9_timeline_and_pilot:
+  target_production_quarter: "<e.g. Q2 2027>"
+  pilot_preferred_before_hardware_order: true

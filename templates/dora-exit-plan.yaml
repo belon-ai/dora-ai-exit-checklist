@@ -1,0 +1,65 @@
+# DORA Art. 28(8) Cloud AI / LLM API Exit Plan Template
+# Source & explanation: https://belon.ai/en/blog/dora-exit-strategy-cloud-ai-provider/
+
+metadata:
+  entity_name: "<Financial Entity Legal Name>"
+  function_supported: "<e.g. Claims document triage / Customer correspondence>"
+  register_b_06_01_0060_criticality: "<critical_or_important | non_critical>"
+  register_b_07_01_0080_exit_plan_exists: true
+  owner_risk: "<Name / Role>"
+  owner_engineering: "<Name / Role>"
+  last_reviewed: "YYYY-MM-DD"
+  next_review_due: "YYYY-MM-DD"
+
+current_ict_service:
+  provider: "<e.g. Azure OpenAI / OpenAI / Anthropic>"
+  models_in_production:
+    - "<model-id-and-version>"
+  embedding_model: "<embedding-model-id or none>"
+  contractual_transition_period_days: 30 # DORA Art. 30(3)(f) / Data Act Art. 25(2)
+
+triggers:
+  regulatory_and_contractual:
+    - "Unforeseen and persistent service interruption (RTS Art. 10)"
+    - "Unexpected termination under DORA Art. 28(7)"
+    - "Deterioration of service quality or data residency posture"
+  llm_specific:
+    - "Provider announces retirement/deprecation of production model version"
+    - "Evaluation set pass-rate drops below threshold after provider update"
+
+relevant_data_in_house_inventory:
+  system_prompts_repo: "<Git repo URL in own perimeter>"
+  evaluation_dataset_repo: "<Git repo URL with pass/fail acceptance criteria>"
+  rag_raw_source_documents: "<Internal object storage / DMS path>"
+  audit_and_inference_logs: "<Internal SIEM / storage path>"
+
+alternative_solution:
+  route: "<second_cloud_provider | on_premise_open_weight | hybrid>"
+  target_interface: "OpenAI-compatible API (/v1/chat/completions, /v1/embeddings)"
+  candidate_open_weight_model: "<e.g. Mistral 5 / Qwen3 / GLM-5.3 / Granite 4 / Gemma 4>"
+  target_hardware_or_eu_host: "<e.g. Reference Architecture B (H200 NVL) or C (RTX PRO 6000)>"
+
+transition_plan:
+  - step: 1
+    action: "Provision / warm target inference endpoint (vLLM or second EU provider)"
+    owner: "<Infra lead>"
+    target_days: 5
+  - step: 2
+    action: "Re-embed RAG corpus from internal raw source documents and verify retrieval"
+    owner: "<AI engineering>"
+    target_days: 5
+  - step: 3
+    action: "Run full evaluation set and re-tune prompts if needed"
+    owner: "<AI engineering + Business owner>"
+    target_days: 10
+  - step: 4
+    action: "Switch LLM gateway route and monitor production latency and error rates"
+    owner: "<Platform team>"
+    target_days: 3
+
+testing_and_shadow_run:
+  cadence: "<quarterly | semi-annual | annual>"
+  shadow_run_sample_size: 1000 # anonymised production requests (±2.5 pts at 95% CI around 80% pass rate; 200 is too small at ±5.5 pts)
+  last_test_date: "YYYY-MM-DD"
+  last_test_result: "<pass | conditional | fail>"
+  evidence_link: "<Internal audit report path>"
